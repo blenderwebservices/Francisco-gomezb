@@ -28,7 +28,12 @@ class ProjectResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image')
                     ->image()
+                    ->disk('public')
+                    ->visibility('public')
                     ->directory('projects'),
+                Forms\Components\TextInput::make('url')
+                    ->url()
+                    ->label('Enlace (Saber más)'),
                 Forms\Components\TagsInput::make('tags')
                     ->separator(','),
                 Forms\Components\RichEditor::make('description')

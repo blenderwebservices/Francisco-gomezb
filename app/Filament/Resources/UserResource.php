@@ -41,7 +41,10 @@ class UserResource extends Resource
                         'user' => 'User',
                         'suscrito' => 'Suscrito',
                     ])
-                    ->required(),
+                    ->default('user')
+                    ->required()
+                    ->disabled(fn () => auth()->user()?->role !== 'admin')
+                    ->dehydrated(),
             ]);
     }
 

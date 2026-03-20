@@ -11,6 +11,7 @@ class Project extends Model
         'description',
         'image',
         'tags',
+        'url',
     ];
 
     protected $casts = [

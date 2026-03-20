@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevPortfolio | Full Stack Developer</title>
+    <title>CodexiaHub | Full Stack Developer</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,7 +30,7 @@
     <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="text-xl font-bold tracking-tighter">
-                <span class="text-blue-500">&lt;</span>Dev<span class="text-purple-500">/</span>Port<span class="text-blue-500">&gt;</span>
+                <span class="text-blue-500">&lt;</span>Codexia<span class="text-purple-500">/</span>Hub<span class="text-blue-500">&gt;</span>
             </a>
             <div class="hidden md:flex space-x-8 text-sm font-medium text-gray-400 items-center">
                 <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
@@ -86,7 +86,7 @@
                 <div class="glass p-8 rounded-2xl relative overflow-hidden">
                     <pre class="text-xs text-blue-300">
 <code><span class="text-purple-400">const</span> developer = {
-  name: <span class="text-green-400">'Tu Nombre'</span>,
+  name: <span class="text-green-400">"$Francisco $Gómez"</span>,
   role: <span class="text-green-400">'Full Stack Engineer'</span>,
   passion: <span class="text-green-400">'Clean Code'</span>,
   traits: [
@@ -123,13 +123,17 @@
                     </div>
                     <div class="p-6">
                         <div class="flex flex-wrap gap-2 mb-4">
-                            @foreach($project->tags ?? [] as $tag)
+                            @php
+                                $rawTags = is_string($project->tags) ? explode(',', $project->tags) : ($project->tags ?? []);
+                                $tags = array_filter(array_map('trim', $rawTags));
+                            @endphp
+                            @foreach($tags as $tag)
                                 <span class="text-[10px] bg-blue-500/20 text-blue-400 px-2 py-1 rounded">{{ $tag }}</span>
                             @endforeach
                         </div>
                         <h3 class="text-xl font-bold mb-2">{{ $project->name }}</h3>
                         <div class="text-gray-400 text-sm mb-4">{!! $project->description !!}</div>
-                        <a href="#" class="text-blue-400 text-sm font-semibold inline-flex items-center hover:underline">
+                        <a href="{{ $project->url ?? '#' }}" target="_blank" class="text-blue-400 text-sm font-semibold inline-flex items-center hover:underline">
                             Saber más
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                         </a>
@@ -212,7 +216,7 @@
     <!-- Footer -->
     <footer class="py-12 px-6 border-t border-white/5 text-center text-gray-500 text-sm">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
-            <p>© 2026 DevPortfolio. Hecho con ❤️ y mucho código.</p>
+            <p>© 2026 CodexiaHub. Hecho con ❤️ y mucho código.</p>
             <div class="flex space-x-6 mt-6 md:mt-0">
                 <a href="#" class="hover:text-white transition-colors">GitHub</a>
                 <a href="#" class="hover:text-white transition-colors">LinkedIn</a>
